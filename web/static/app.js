@@ -1,4 +1,3 @@
-cat << 'EOF' > web/static/app.js
 let coverageChart = null;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -7,23 +6,24 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function loadSystemStatus() {
-    const res = await fetch("/api/status");
-    const data = await res.json();
-
-    const modeEl = document.getElementById("engine-mode");
-    modeEl.textContent = data.mode === "LIVE_WAZUH" ? "● Wazuh SIEM Conectado" : "● Modo Sandbox SIEM";
-
-    renderRulesControl(data.active_rules, data.catalog);
+    try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        const modeEl = document.getElementById("engine-mode");
+        modeEl.textContent = data.mode === "LIVE_WAZUH" ? "● Wazuh SIEM Conectado" : "● Modo Sandbox SIEM";
+        renderRulesControl(data.active_rules, data.catalog);
+    } catch (err) {
+        document.getElementById("engine-mode").textContent = "● Error de conexión";
+        console.error(err);
+    }
 }
 
 function renderRulesControl(activeRules, catalog) {
     const container = document.getElementById("rules-list");
     container.innerHTML = "";
-
     Object.keys(catalog).forEach(techId => {
         const rule = catalog[techId];
         const isChecked = activeRules[techId] ? "checked" : "";
-
         const div = document.createElement("div");
         div.className = "rule-item";
         div.innerHTML = `
@@ -52,7 +52,6 @@ async function runSimulation() {
     const btn = document.getElementById("run-btn");
     btn.disabled = true;
     btn.textContent = "⏳ Ejecutando vectores...";
-
     try {
         const res = await fetch("/api/simulate", {
             method: "POST",
@@ -69,12 +68,10 @@ async function runSimulation() {
 
 function updateDashboard(report) {
     const { summary, results } = report;
-
     document.getElementById("kpi-score").textContent = `${summary.coverage_score}%`;
     document.getElementById("kpi-total").textContent = summary.total_techniques;
     document.getElementById("kpi-detected").textContent = summary.detected;
     document.getElementById("kpi-missed").textContent = summary.missed;
-
     renderChart(summary.detected, summary.missed);
     renderResults(results);
 }
@@ -82,7 +79,6 @@ function updateDashboard(report) {
 function renderChart(detected, missed) {
     const ctx = document.getElementById("coverageChart").getContext("2d");
     if (coverageChart) coverageChart.destroy();
-
     coverageChart = new Chart(ctx, {
         type: "doughnut",
         data: {
@@ -106,7 +102,6 @@ function renderChart(detected, missed) {
 function renderResults(results) {
     const container = document.getElementById("results-container");
     container.innerHTML = "";
-
     results.forEach((item, idx) => {
         const isMissed = item.siem_status === "MISSED";
         const statusLabel = isMissed
@@ -148,8 +143,7 @@ function renderResults(results) {
                 </div>
                 <pre id="rule-code-${idx}" class="code-block"></pre>
             `;
-            const preEl = remBox.querySelector(`#rule-code-${idx}`);
-            preEl.textContent = item.remediation.wazuh_xml;
+            remBox.querySelector(`#rule-code-${idx}`).textContent = item.remediation.wazuh_xml;
 
             const copyBtn = remBox.querySelector(`#btn-copy-${idx}`);
             copyBtn.addEventListener("click", () => {
@@ -164,4 +158,3 @@ function renderResults(results) {
         container.appendChild(box);
     });
 }
-EOF
