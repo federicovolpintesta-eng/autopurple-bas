@@ -1,3 +1,4 @@
+cat << 'EOF' > web/static/app.js
 let coverageChart = null;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -163,3 +164,4 @@ function renderResults(results) {
         container.appendChild(box);
     });
 }
+EOF
