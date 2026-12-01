@@ -3,74 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoPurple BAS | MITRE ATT&CK Coverage Platform</title>
+    <title>AutoPurple BAS — Purple Team & SIEM Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header class="topbar">
-        <div class="brand">
-            <span class="shield-icon">🛡️</span>
-            <div>
-                <h1>AutoPurple <span class="badge">BAS v1.0</span></h1>
-                <p>Simulación Automatizada de Brechas y Validación Continua SIEM</p>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo-mark">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>AutoPurple <span class="badge">BAS v1.0</span></h1>
+                    <p>Validación Continua de Detecciones & Simulación MITRE ATT&CK</p>
+                </div>
             </div>
-        </div>
-        <div class="status-panel">
-            <span id="engine-mode" class="mode-pill">Cargando motor...</span>
-            <button id="run-btn" class="btn-primary">▶ Ejecutar Campaña MITRE</button>
-        </div>
-    </header>
+            <div class="actions">
+                <span id="engine-mode" class="status-pill">Conectando motor...</span>
+                <button id="run-btn" class="btn-primary">▶ Ejecutar Campaña MITRE</button>
+            </div>
+        </header>
 
-    <main class="container">
-        <!-- KPIs superiores -->
         <section class="kpi-grid">
-            <div class="card kpi-card">
-                <h3>Score de Cobertura Defensiva</h3>
-                <div id="kpi-score" class="kpi-value">--%</div>
-                <span class="kpi-sub">Efectividad actual de reglas SIEM</span>
+            <div class="kpi-card highlight">
+                <span class="kpi-label">Score de Cobertura</span>
+                <div class="kpi-value" id="kpi-score">--%</div>
+                <span class="kpi-sub">Efectividad defensiva SIEM</span>
             </div>
-            <div class="card kpi-card">
-                <h3>Técnicas Evaluadas</h3>
-                <div id="kpi-total" class="kpi-value">0</div>
-                <span class="kpi-sub">Vectores MITRE ATT&CK simulados</span>
+            <div class="kpi-card">
+                <span class="kpi-label">Técnicas Evaluadas</span>
+                <div class="kpi-value" id="kpi-total">0</div>
+                <span class="kpi-sub">Vectores MITRE ATT&CK</span>
             </div>
-            <div class="card kpi-card">
-                <h3>Ataques Detectados</h3>
-                <div id="kpi-detected" class="kpi-value text-green">0</div>
-                <span class="kpi-sub">Alertas generadas en tiempo real</span>
+            <div class="kpi-card">
+                <span class="kpi-label">Ataques Detectados</span>
+                <div class="kpi-value text-green" id="kpi-detected">0</div>
+                <span class="kpi-sub">Alertas generadas</span>
             </div>
-            <div class="card kpi-card">
-                <h3>Brechas Críticas (Ceguera)</h3>
-                <div id="kpi-missed" class="kpi-value text-red">0</div>
-                <span class="kpi-sub">Requieren despliegue de regla</span>
+            <div class="kpi-card">
+                <span class="kpi-label">Brechas Críticas</span>
+                <div class="kpi-value text-red" id="kpi-missed">0</div>
+                <span class="kpi-sub">Sin cobertura activa</span>
             </div>
         </section>
 
-        <!-- Gráfico y Matriz de Reglas -->
-        <section class="middle-grid">
-            <div class="card chart-card">
-                <h3>Cobertura por Estado de Detección</h3>
+        <section class="main-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Cobertura de Detección</h2>
+                    <span class="panel-tag">Tiempo Real</span>
+                </div>
                 <div class="chart-wrapper">
                     <canvas id="coverageChart"></canvas>
                 </div>
             </div>
 
-            <div class="card rules-card">
-                <h3>Control de Reglas Activas en el SIEM</h3>
-                <p class="section-hint">Activa o desactiva reglas en el SIEM y vuelve a lanzar la campaña para comprobar el impacto en tu cobertura.</p>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Reglas Activas en Wazuh SIEM</h2>
+                    <span class="panel-tag">local_rules.xml</span>
+                </div>
+                <p class="panel-desc">Habilita o deshabilita reglas de detección y vuelve a simular para validar la remediación.</p>
                 <div id="rules-list" class="rules-list"></div>
             </div>
         </section>
 
-        <!-- Resultados detallados y remediación -->
-        <section class="card results-section">
-            <h3>Telemetría de Ejecución y Remediación</h3>
+        <section class="panel results-panel">
+            <div class="panel-header">
+                <h2>Telemetría de Ejecución & Remediación</h2>
+                <span class="panel-tag">Audit Trail</span>
+            </div>
             <div id="results-container" class="results-container">
-                <p class="empty-state">Presiona <strong>"Ejecutar Campaña MITRE"</strong> para lanzar el agente simulador y auditar el SIEM.</p>
+                <div class="empty-state">
+                    <p>Presiona <strong>"Ejecutar Campaña MITRE"</strong> para lanzar los vectores ofensivos y auditar el SIEM.</p>
+                </div>
             </div>
         </section>
-    </main>
+    </div>
 
     <script src="/static/app.js"></script>
 </body>
