@@ -85,7 +85,7 @@ function renderChart(detected, missed) {
             labels: ["Detectados por SIEM", "No Detectados (Brecha)"],
             datasets: [{
                 data: [detected, missed],
-                backgroundColor: ["#10b981", "#ef4444"],
+                backgroundColor: ["#0B7A4B", "#C81E1E"],
                 borderWidth: 0
             }]
         },
@@ -93,7 +93,7 @@ function renderChart(detected, missed) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: "bottom", labels: { color: "#e2e8f0" } }
+                legend: { position: "bottom", labels: { color: "#16171A" } }
             }
         }
     });
@@ -114,7 +114,7 @@ function renderResults(results) {
             <div class="result-header">
                 <div>
                     <strong>[${item.technique_id}] ${item.name}</strong>
-                    <span style="color: #94a3b8; font-size: 0.82rem;"> • Táctica: ${item.tactic}</span>
+                    <span style="color: #57585C; font-size: 0.82rem;"> • Táctica: ${item.tactic}</span>
                 </div>
                 <span class="status-badge status-${item.siem_status}">${statusLabel}</span>
             </div>

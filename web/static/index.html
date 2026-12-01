@@ -3,87 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoPurple BAS — Purple Team & SIEM Validation</title>
+    <title>AUTOPURPLE // BAS-01 — Consola de Auditoría SIEM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="bg-glow"></div>
-    <div class="container">
-        <header class="topbar">
-            <div class="brand">
-                <div class="logo-mark">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="m9 12 2 2 4-4"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1>AutoPurple <span class="badge">BAS v1.0</span></h1>
-                    <p>Validación Continua de Detecciones & Simulación MITRE ATT&CK</p>
-                </div>
+    <div class="chassis">
+        <header class="instrument-bar">
+            <div class="unit-id">
+                <span class="serial-tag">UNIT // BAS-01</span>
+                <h1>AUTOPURPLE <span class="rev">REV.26</span></h1>
+                <p class="subtitle">SISTEMA DE VALIDACIÓN DE REGLAS SIEM &amp; TELEMETRÍA MITRE ATT&amp;CK</p>
             </div>
-            <div class="actions">
-                <span id="engine-mode" class="status-pill">Conectando motor...</span>
-                <button id="run-btn" class="btn-primary">▶ Ejecutar Campaña MITRE</button>
+            <div class="control-deck">
+                <div class="telemetry-led">
+                    <span class="led-dot"></span>
+                    <span id="engine-mode">INICIALIZANDO...</span>
+                </div>
+                <button id="run-btn" class="trigger-btn">
+                    <span class="btn-key">[EXEC]</span> LANZAR AUDITORÍA MITRE
+                </button>
             </div>
         </header>
 
-        <section class="kpi-grid">
-            <div class="kpi-card highlight">
-                <span class="kpi-label">Score de Cobertura</span>
-                <div class="kpi-value" id="kpi-score">--%</div>
-                <span class="kpi-sub">Efectividad defensiva SIEM</span>
+        <section class="readout-strip">
+            <div class="readout-cell primary-readout">
+                <div class="cell-top">
+                    <span>01 // ÍNDICE DE COBERTURA</span>
+                    <span class="unit-measure">% DEF</span>
+                </div>
+                <div class="readout-num" id="kpi-score">--%</div>
+                <div class="cell-foot">EFECTIVIDAD DE DETECCIÓN ACTIVA</div>
             </div>
-            <div class="kpi-card">
-                <span class="kpi-label">Técnicas Evaluadas</span>
-                <div class="kpi-value" id="kpi-total">0</div>
-                <span class="kpi-sub">Vectores MITRE ATT&CK</span>
+
+            <div class="readout-cell">
+                <div class="cell-top">
+                    <span>02 // VECTORES INYECTADOS</span>
+                    <span class="unit-measure">CNT</span>
+                </div>
+                <div class="readout-num" id="kpi-total">0</div>
+                <div class="cell-foot">TÉCNICAS MITRE SIMULADAS</div>
             </div>
-            <div class="kpi-card">
-                <span class="kpi-label">Ataques Detectados</span>
-                <div class="kpi-value text-green" id="kpi-detected">0</div>
-                <span class="kpi-sub">Alertas generadas</span>
+
+            <div class="readout-cell">
+                <div class="cell-top">
+                    <span>03 // ALERTAS CONFIRMADAS</span>
+                    <span class="unit-measure">OK</span>
+                </div>
+                <div class="readout-num val-ok" id="kpi-detected">0</div>
+                <div class="cell-foot">REGLAS DISPARADAS EN SIEM</div>
             </div>
-            <div class="kpi-card">
-                <span class="kpi-label">Brechas Críticas</span>
-                <div class="kpi-value text-red" id="kpi-missed">0</div>
-                <span class="kpi-sub">Sin cobertura activa</span>
+
+            <div class="readout-cell">
+                <div class="cell-top">
+                    <span>04 // BRECHAS SIN ALERTA</span>
+                    <span class="unit-measure">ERR</span>
+                </div>
+                <div class="readout-num val-err" id="kpi-missed">0</div>
+                <div class="cell-foot">PUNTOS CIEGOS DETECTADOS</div>
             </div>
         </section>
 
-        <section class="main-grid">
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Cobertura de Detección</h2>
-                    <span class="panel-tag">Tiempo Real</span>
+        <section class="workbench-grid">
+            <div class="module-box">
+                <div class="module-head">
+                    <span>MOD-A // RATIO DE DETECCIÓN</span>
+                    <span>TELEMETRÍA</span>
                 </div>
-                <div class="chart-wrapper">
+                <div class="chart-stage">
                     <canvas id="coverageChart"></canvas>
                 </div>
+                <div class="calibration-note">
+                    REF: ESTÁNDAR DE VALIDACIÓN CONTINUA PURPLE TEAM
+                </div>
             </div>
 
-            <div class="panel">
-                <div class="panel-header">
-                    <h2>Reglas Activas en Wazuh SIEM</h2>
-                    <span class="panel-tag">local_rules.xml</span>
+            <div class="module-box">
+                <div class="module-head">
+                    <span>MOD-B // BANCO DE INTERRUPTORES SIEM (local_rules.xml)</span>
+                    <span>PATCH PANEL</span>
                 </div>
-                <p class="panel-desc">Habilita o deshabilita reglas de detección y vuelve a simular para validar la remediación.</p>
-                <div id="rules-list" class="rules-list"></div>
+                <p class="module-sub">Conmute las reglas activas en el motor Wazuh y re-ejecute la campaña para verificar cierre de brechas.</p>
+                <div id="rules-list" class="patch-list"></div>
             </div>
         </section>
 
-        <section class="panel results-panel">
-            <div class="panel-header">
-                <h2>Telemetría de Ejecución & Remediación</h2>
-                <span class="panel-tag">Audit Trail</span>
+        <section class="module-box tape-section">
+            <div class="module-head">
+                <span>MOD-C // REGISTRO DE AUDITORÍA Y REMEDIACIÓN XML</span>
+                <span>AUDIT TAPE</span>
             </div>
-            <div id="results-container" class="results-container">
-                <div class="empty-state">
-                    <p>Presiona <strong>"Ejecutar Campaña MITRE"</strong> para lanzar los vectores ofensivos y auditar el SIEM.</p>
+            <div id="results-container" class="tape-feed">
+                <div class="standby-box">
+                    [STANDBY] PRESIONE <strong>[EXEC] LANZAR AUDITORÍA MITRE</strong> PARA INYECTAR VECTORES Y AUDITAR LOGS.
                 </div>
             </div>
         </section>
