@@ -112,16 +112,6 @@ function renderResults(results) {
             ? "BRECHA DETECTADA (SIN ALERTA)"
             : `DETECTADO (${item.alert_id} en ${item.detection_latency_sec}s)`;
 
-        const remediationHtml = isMissed && item.remediation.wazuh_xml ? `
-            <div class="remediation-box">
-                <div class="remediation-title">
-                    ⚠️ Acción Recomendada: Desplegar Regla de Detección en Wazuh (local_rules.xml)
-                    <button class="copy-btn" onclick="copyRule('rule-code-${idx}')">Copiar XML</button>
-                </div>
-                <pre id="rule-code-${idx}" class="code-block">${escapeHtml(item.remediation.wazuh_xml)}</pre>
-            </div>
-        ` : "";
-
         const box = document.createElement("div");
         box.className = "result-box";
         box.innerHTML = `
@@ -135,25 +125,41 @@ function renderResults(results) {
             <div class="telemetry-grid">
                 <div>
                     <small style="color:#94a3b8;">Comando Simulado:</small>
-                    <div class="code-block">${escapeHtml(item.command_executed)}</div>
+                    <div class="code-block" id="cmd-${idx}"></div>
                 </div>
                 <div>
                     <small style="color:#94a3b8;">Telemetría / Log Generado:</small>
-                    <div class="code-block">${escapeHtml(item.raw_log_event)}</div>
+                    <div class="code-block" id="log-${idx}"></div>
                 </div>
             </div>
-            ${remediationHtml}
         `;
+
+        box.querySelector(`#cmd-${idx}`).textContent = item.command_executed;
+        box.querySelector(`#log-${idx}`).textContent = item.raw_log_event;
+
+        if (isMissed && item.remediation && item.remediation.wazuh_xml) {
+            const remBox = document.createElement("div");
+            remBox.className = "remediation-box";
+            remBox.innerHTML = `
+                <div class="remediation-title">
+                    ⚠️ Acción Recomendada: Desplegar Regla de Detección en Wazuh (local_rules.xml)
+                    <button class="copy-btn" id="btn-copy-${idx}">Copiar XML</button>
+                </div>
+                <pre id="rule-code-${idx}" class="code-block"></pre>
+            `;
+            const preEl = remBox.querySelector(`#rule-code-${idx}`);
+            preEl.textContent = item.remediation.wazuh_xml;
+
+            const copyBtn = remBox.querySelector(`#btn-copy-${idx}`);
+            copyBtn.addEventListener("click", () => {
+                navigator.clipboard.writeText(item.remediation.wazuh_xml);
+                copyBtn.textContent = "✓ Copiado";
+                setTimeout(() => { copyBtn.textContent = "Copiar XML"; }, 2000);
+            });
+
+            box.appendChild(remBox);
+        }
+
         container.appendChild(box);
     });
-}
-
-function copyRule(elementId) {
-    const text = document.getElementById(elementId).textContent;
-    navigator.clipboard.writeText(text);
-    alert("Regla XML de Wazuh copiada al portapapeles.");
-}
-
-function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
