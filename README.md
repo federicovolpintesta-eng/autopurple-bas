@@ -18,12 +18,7 @@ En muchos equipos de seguridad, las reglas de detección se escriben una vez y n
 
 ## 🏗️ Arquitectura del Sistema
 
-```mermaid
-flowchart LR
-    A[Agente Simulador<br/>MITRE ATT&CK Labs] --> B[Validador SIEM / API<br/>Wazuh REST / Sandbox]
-    B --> C[Dashboard Web SOC<br/>FastAPI + Chart.js]
-    B --> D[Catálogo de Reglas<br/>Wazuh XML Remediation]
-```
+![Arquitectura del Sistema](https://mermaid.ink/svg/Zmxvd2NoYXJ0IExSCiAgICBBW0FnZW50ZSBTaW11bGFkb3I8YnIvPk1JVFJFIEFUVCZDSyBMYWJzXSAtLT4gQltWYWxpZGFkb3IgU0lFTSAvIEFQSTxici8-V2F6dWggUkVTVCAvIFNhbmRib3hdCiAgICBCIC0tPiBDW0Rhc2hib2FyZCBXZWIgU09DPGJyLz5GYXN0QVBJICsgQ2hhcnQuanNdCiAgICBCIC0tPiBEW0NhdMOhbG9nbyBkZSBSZWdsYXM8YnIvPldhenVoIFhNTCBSZW1lZGlhdGlvbl0=)
 
 ---
 
