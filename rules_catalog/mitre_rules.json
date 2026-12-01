@@ -1,0 +1,32 @@
+{
+  "T1087.001": {
+    "rule_id": "100101",
+    "severity": "Medium",
+    "description": "Detección de enumeración de cuentas locales mediante lectura de /etc/passwd",
+    "wazuh_xml": "<rule id=\"100101\" level=\"7\">\n  <if_sid>530</if_sid>\n  <match>/etc/passwd</match>\n  <description>MITRE T1087.001: Posible enumeración de cuentas locales</description>\n  <mitre>\n    <id>T1087.001</id>\n  </mitre>\n</rule>"
+  },
+  "T1053.003": {
+    "rule_id": "100102",
+    "severity": "High",
+    "description": "Modificación no autorizada en directorios de tareas programadas (/etc/cron.d)",
+    "wazuh_xml": "<rule id=\"100102\" level=\"10\">\n  <if_sid>550</if_sid>\n  <field name=\"file\">^/etc/cron.d/</field>\n  <description>MITRE T1053.003: Persistencia detectada en Cron</description>\n  <mitre>\n    <id>T1053.003</id>\n  </mitre>\n</rule>"
+  },
+  "T1552.001": {
+    "rule_id": "100103",
+    "severity": "High",
+    "description": "Búsqueda recursiva de claves privadas SSH (id_rsa) o archivos de entorno (.env)",
+    "wazuh_xml": "<rule id=\"100103\" level=\"9\">\n  <if_sid>530</if_sid>\n  <regex>find .* (id_rsa|\\.env)</regex>\n  <description>MITRE T1552.001: Búsqueda sospechosa de credenciales en disco</description>\n  <mitre>\n    <id>T1552.001</id>\n  </mitre>\n</rule>"
+  },
+  "T1070.003": {
+    "rule_id": "100104",
+    "severity": "High",
+    "description": "Evasión de defensas mediante borrado de historial de comandos (history -c / unset HISTFILE)",
+    "wazuh_xml": "<rule id=\"100104\" level=\"10\">\n  <if_sid>530</if_sid>\n  <regex>(history -c|unset HISTFILE)</regex>\n  <description>MITRE T1070.003: Intento de borrado de rastro en terminal</description>\n  <mitre>\n    <id>T1070.003</id>\n  </mitre>\n</rule>"
+  },
+  "T1048.003": {
+    "rule_id": "100105",
+    "severity": "Critical",
+    "description": "Exfiltración de datos detectada mediante consultas DNS anómalas (DNS Tunneling)",
+    "wazuh_xml": "<rule id=\"100105\" level=\"12\">\n  <if_group>syslog</if_group>\n  <match>c2-exfil-</match>\n  <description>MITRE T1048.003: Posible exfiltración por túnel DNS</description>\n  <mitre>\n    <id>T1048.003</id>\n  </mitre>\n</rule>"
+  }
+}
